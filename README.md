@@ -87,3 +87,44 @@ RACE-PROOF: 0/100 runs failed on fixed/
 Масштабирование `fixed/`: ускорения нет, на 8 потоках работа примерно в 2,9 раза медленнее, чем на одном.
 
 Объяснение: работа на одну запись очень мала (разбор пути и два обновления), поэтому её суммарный объём (200 000 записей) мал по сравнению со стоимостью конкуренции. Все 8 потоков борются за один замок, и большую часть времени поток ждёт, а не считает. Один поток замок не ждёт, а ещё не тратит время на запуск потоков и работает с данными подряд. Восемь потоков не гарантируют восемь свободных ядер, а процессорное время делится с другими программами. Вдобавок значения измерены в целых миллисекундах и малы (9–33 мс), поэтому погрешность заметна.
+
+# Импорт страниц через Flow («Как остановить и продолжить загрузку»)
+
+Код: [PageClient.kt](./fixed/src/main/kotlin/lab/fixed/PageClient.kt) (клиент и холодный `fileFlow`),
+[ImportRun.kt](./fixed/src/main/kotlin/lab/fixed/ImportRun.kt) (импорт, `progress`, продолжить и начать заново).
+Тесты: [ImportTest.kt](./proof/src/test/kotlin/lab/proof/ImportTest.kt).
+
+Коммит: [коммит слияния](https://github.com/N1kySSS/kfd-coroutines-lab/commit/).
+
+### 1. Как запустить тесты
+
+`.\gradlew.bat :proof:cleanTest :proof:test --tests "*.ImportTest" --info`
+
+В Linux и macOS используйте `./gradlew` вместо `.\gradlew.bat`.
+
+### 2. Обычный запуск (расширение `kt`, лимит 3)
+
+```
+ImportTest > ktLimit3() STANDARD_OUT
+    Default start: requests=[1, 2], state=ImportProgress(status=DONE, files=3, lines=24, failedPage=null)
+```
+
+- Запрошены страницы 1 и 2. Страница 3 не нужна: три файла набрались на второй.
+- Индексатор сохранил 3 файла и 24 строки (Main.kt 12 + Parser.kt 7 + Report.kt 5).
+- Пользователь увидел статус «готово».
+
+### 3. Прерванный запуск (Стоп во время ожидания страницы 2)
+
+```
+ImportTest > cancelWhileWaiting() STANDARD_OUT
+    Cancelled start, before Stop: state=ImportProgress(status=RUNNING, files=1, lines=12, failedPage=null)
+    Cancelled, after Stop: requests=[1, 2], state=ImportProgress(status=CANCELLED, files=1, lines=12, failedPage=null), isCancelled=true
+```
+
+- Запрошены страницы 1 и 2. До страницы 3 дело не дошло.
+- Индексатор сохранил 1 файл и 12 строк (Main.kt). Файлы второй страницы не учтены.
+- Пока страница 2 ждала ответа, пользователь видел «в работе, 1 файл, 12 строк». После Стоп видит «отменено» с теми же числами, а у корутины `isCancelled == true`.
+
+### 4. Проверка сборки
+
+Workflow `ci` на последнем коммите: [запуск ci](ССЫЛКА_НА_ЗАПУСК_CI).
