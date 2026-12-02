@@ -17,5 +17,7 @@ class Indexer : IndexerRepository {
         }
     }
 
-    override fun snapshot(): Stats = Stats(totalLines, filesByExtension.toMap())
+    override fun snapshot(): Stats = synchronized(lock) {
+        Stats(totalLines, filesByExtension.toMap())
+    }
 }
