@@ -8,4 +8,4 @@ dependencyResolutionManagement {
     repositories { mavenCentral() }
 }
 rootProject.name = "race-lab"
-include("given", "fixed", "proof")
+include("given", "fixed", "proof", "base")

@@ -5,6 +5,7 @@ kotlin { jvmToolchain(25) }
 dependencies {
     testImplementation(project(":given"))
     testImplementation(project(":fixed"))
+    testImplementation(project(":base"))
     testImplementation(libs.junit.jupiter)
     testImplementation(libs.lincheck)
     testImplementation(libs.coroutines)
