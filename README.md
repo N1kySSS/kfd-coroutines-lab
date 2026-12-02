@@ -94,7 +94,7 @@ RACE-PROOF: 0/100 runs failed on fixed/
 [ImportRun.kt](./fixed/src/main/kotlin/lab/fixed/ImportRun.kt) (импорт, `progress`, продолжить и начать заново).
 Тесты: [ImportTest.kt](./proof/src/test/kotlin/lab/proof/ImportTest.kt).
 
-Коммит: [коммит слияния](https://github.com/N1kySSS/kfd-coroutines-lab/commit/).
+Коммит: [ссылка на коммит](https://github.com/N1kySSS/kfd-coroutines-lab/commit/d9f1942e01831e4ba2b134293ff6f965a51c0ca5).
 
 ### 1. Как запустить тесты
 
@@ -127,4 +127,4 @@ ImportTest > cancelWhileWaiting() STANDARD_OUT
 
 ### 4. Проверка сборки
 
-Workflow `ci` на последнем коммите: [запуск ci](ССЫЛКА_НА_ЗАПУСК_CI).
+Workflow `ci` на последнем коммите: [запуск ci](https://github.com/N1kySSS/kfd-coroutines-lab/actions/runs/46973044159).
