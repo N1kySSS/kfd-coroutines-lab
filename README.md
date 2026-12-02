@@ -12,7 +12,7 @@
 
 ### 1. Дефект
 
-Стартовый коммит: [ссылка на коммит](f420a1701a0d771787cc1aee93bad1945727e66a).
+Стартовый коммит: [ссылка на коммит](https://github.com/N1kySSS/kfd-coroutines-lab/commit/f420a1701a0d771787cc1aee93bad1945727e66a).
 
 Исходник: [totalLines += lines](./given/src/main/kotlin/lab/given/Indexer.kt#L11).
 
@@ -32,7 +32,7 @@
 
 ### 2. Исправление
 
-Исправленный коммит: [ссылка на коммит](f420a1701a0d771787cc1aee93bad1945727e66a).
+Исправленный коммит: [ссылка на коммит](https://github.com/N1kySSS/kfd-coroutines-lab/commit/f420a1701a0d771787cc1aee93bad1945727e66a).
 
 Изменённые строки: [fixed/changes](./fixed/src/main/kotlin/lab/fixed/Indexer.kt#L7-15).
 
